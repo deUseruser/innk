@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Términos y Condiciones — InnkCloud</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0f;
+    --bg2: #0e1117;
+    --bg3: #161b24;
+    --border: #1e2530;
+    --accent: #1d9bf0;
+    --accent2: #a855f7;
+    --text: #e7e9ea;
+    --text2: #71767b;
+    --red: #f4212e;
+    --green: #00ba7c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(29,155,240,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29,155,240,.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Gradient orb */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(168,85,247,.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    padding: 60px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+  }
+
+  .logo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text);
+  }
+
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, var(--text) 40%, var(--text2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-meta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .01em;
+  }
+
+  .badge--blue { background: rgba(29,155,240,.12); color: var(--accent); border: 1px solid rgba(29,155,240,.2); }
+  .badge--purple { background: rgba(168,85,247,.12); color: var(--accent2); border: 1px solid rgba(168,85,247,.2); }
+  .badge--red { background: rgba(244,33,46,.1); color: var(--red); border: 1px solid rgba(244,33,46,.18); }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* Intro box */
+  .intro-box {
+    background: linear-gradient(135deg, rgba(29,155,240,.06), rgba(168,85,247,.06));
+    border: 1px solid rgba(29,155,240,.15);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    font-size: .92rem;
+    color: var(--text2);
+  }
+
+  .intro-box strong { color: var(--text); font-weight: 500; }
+
+  /* Terms list */
+  .terms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .term {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeUp .4s both;
+  }
+
+  .term:last-child { border-bottom: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Stagger */
+  .term:nth-child(1)  { animation-delay: .05s }
+  .term:nth-child(2)  { animation-delay: .08s }
+  .term:nth-child(3)  { animation-delay: .11s }
+  .term:nth-child(4)  { animation-delay: .14s }
+  .term:nth-child(5)  { animation-delay: .17s }
+  .term:nth-child(6)  { animation-delay: .20s }
+  .term:nth-child(7)  { animation-delay: .23s }
+  .term:nth-child(8)  { animation-delay: .26s }
+  .term:nth-child(9)  { animation-delay: .29s }
+  .term:nth-child(10) { animation-delay: .32s }
+  .term:nth-child(11) { animation-delay: .35s }
+  .term:nth-child(12) { animation-delay: .38s }
+  .term:nth-child(13) { animation-delay: .41s }
+  .term:nth-child(14) { animation-delay: .44s }
+  .term:nth-child(15) { animation-delay: .47s }
+  .term:nth-child(16) { animation-delay: .50s }
+  .term:nth-child(17) { animation-delay: .53s }
+  .term:nth-child(18) { animation-delay: .56s }
+  .term:nth-child(19) { animation-delay: .59s }
+  .term:nth-child(20) { animation-delay: .62s }
+
+  .term-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    color: var(--border);
+    line-height: 1;
+    padding-top: 4px;
+    user-select: none;
+    transition: color .2s;
+  }
+
+  .term:hover .term-num { color: var(--accent); }
+
+  .term-body {}
+
+  .term-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .term-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: .68rem;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  .tag--important { background: rgba(244,33,46,.1); color: var(--red); border: 1px solid rgba(244,33,46,.15); }
+  .tag--privacy   { background: rgba(168,85,247,.1); color: var(--accent2); border: 1px solid rgba(168,85,247,.15); }
+  .tag--conduct   { background: rgba(29,155,240,.1); color: var(--accent); border: 1px solid rgba(29,155,240,.15); }
+  .tag--legal     { background: rgba(251,191,36,.1); color: #fbbf24; border: 1px solid rgba(251,191,36,.15); }
+
+  .term-text {
+    font-size: .9rem;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+
+  .term-text strong { color: var(--text); font-weight: 500; }
+
+  /* Liability box — special */
+  .term.term--liability {
+    background: linear-gradient(135deg, rgba(244,33,46,.04), transparent);
+    border: 1px solid rgba(244,33,46,.12);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 8px 0;
+  }
+
+  .term--liability .term-num { color: rgba(244,33,46,.3); }
+  .term--liability:hover .term-num { color: var(--red); }
+
+  /* Footer */
+  .footer {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-left {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    color: var(--text2);
+  }
+
+  .footer-left span { color: var(--accent); }
+
+  .footer-right {
+    font-size: .78rem;
+    color: var(--text2);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  @media (max-width: 520px) {
+    .term { grid-template-columns: 44px 1fr; gap: 0 16px; }
+    .term-num { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="header">
+    <div class="logo">
+      <div class="logo-mark">I</div>
+      <span class="logo-name">InnkCloud</span>
+    </div>
+    <h1>Términos y<br>Condiciones</h1>
+    <div class="header-meta">
+      <span class="badge badge--blue"><span class="dot"></span> Versión 1.0</span>
+      <span class="badge badge--purple">InnkCloud &amp; Co.</span>
+      <span class="badge badge--red">Lectura obligatoria</span>
+    </div>
+  </header>
+
+  <div class="intro-box">
+    Al acceder, registrarte o utilizar cualquier servicio de <strong>InnkCloud</strong>, aceptas en su totalidad los presentes Términos y Condiciones. Si no estás de acuerdo con alguno de estos términos, debes abstenerte de utilizar la plataforma. Estos términos constituyen un acuerdo legal vinculante entre tú y <strong>InnkCloud &amp; Co.</strong>
+  </div>
+
+  <div class="terms-list">
+
+    <div class="term">
+      <div class="term-num">01</div>
+      <div class="term-body">
+        <div class="term-title">Aceptación de los Términos <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">Al registrarte o usar InnkCloud, confirmas que tienes al menos <strong>13 años de edad</strong> y que cuentas con capacidad legal para aceptar estos términos. Si eres menor de edad, necesitas el consentimiento de tu tutor legal. El uso continuado de la plataforma implica la aceptación automática de cualquier actualización a estos términos.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">02</div>
+      <div class="term-body">
+        <div class="term-title">Uso Permitido de la Plataforma <span class="term-tag tag--conduct">Conducta</span></div>
+        <p class="term-text">InnkCloud es una plataforma de comunicación social. Está estrictamente prohibido usar la plataforma para actividades ilegales, fraudulentas, de acoso, difamación, spam o cualquier otra actividad que viole las leyes aplicables o los derechos de terceros. <strong>InnkCloud &amp; Co.</strong> se reserva el derecho de terminar cuentas que incumplan estas normas sin previo aviso.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">03</div>
+      <div class="term-body">
+        <div class="term-title">Contenido del Usuario <span class="term-tag tag--conduct">Conducta</span></div>
+        <p class="term-text">Eres el único responsable del contenido que publicas en InnkCloud, incluyendo textos, imágenes, videos y cualquier otro material. Al publicar contenido, garantizas que tienes los derechos necesarios para hacerlo y que dicho contenido no infringe derechos de propiedad intelectual ni viola ninguna ley. <strong>InnkCloud &amp; Co.</strong> no se hace responsable por el contenido generado por los usuarios.</p>
+      </div>
+    </div>
+
+    <div class="term term--liability">
+      <div class="term-num">04</div>
+      <div class="term-body">
+        <div class="term-title">Limitación de Responsabilidad <span class="term-tag tag--important">Importante</span></div>
+        <p class="term-text"><strong>InnkCloud &amp; Co.</strong>, sus fundadores, empleados, directivos, socios y representantes quedan completamente exentos de toda responsabilidad por daños directos, indirectos, incidentales, consecuentes, especiales o punitivos derivados del uso o la imposibilidad de uso de la plataforma, incluyendo pérdida de datos, daños a la reputación, pérdidas económicas o cualquier otro perjuicio, independientemente de que se haya advertido de la posibilidad de tales daños. El uso de InnkCloud es <strong>enteramente bajo tu propio riesgo</strong>.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">05</div>
+      <div class="term-body">
+        <div class="term-title">Privacidad y Datos Personales <span class="term-tag tag--privacy">Privacidad</span></div>
+        <p class="term-text">Al registrarte, proporcionas datos personales que serán almacenados y procesados según nuestra Política de Privacidad. Los datos son utilizados exclusivamente para el funcionamiento de la plataforma. <strong>InnkCloud &amp; Co.</strong> no vende ni comparte tus datos con terceros con fines comerciales, salvo cuando sea requerido por ley.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">06</div>
+      <div class="term-body">
+        <div class="term-title">Seguridad de la Cuenta <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">Eres responsable de mantener la confidencialidad de tus credenciales de acceso. Cualquier actividad realizada desde tu cuenta es de tu entera responsabilidad. <strong>InnkCloud &amp; Co.</strong> no será responsable por accesos no autorizados derivados de negligencia del usuario en la custodia de sus datos de acceso. Debes notificarnos inmediatamente ante cualquier uso no autorizado de tu cuenta.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">07</div>
+      <div class="term-body">
+        <div class="term-title">Propiedad Intelectual <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">El nombre InnkCloud, su logotipo, diseño, código fuente y demás elementos visuales son propiedad exclusiva de <strong>InnkCloud &amp; Co.</strong> y están protegidos por las leyes de propiedad intelectual. Queda prohibida su reproducción, distribución o uso sin autorización expresa y por escrito de los representantes de la empresa.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">08</div>
+      <div class="term-body">
+        <div class="term-title">Contenido Prohibido <span class="term-tag tag--important">Importante</span></div>
+        <p class="term-text">Está estrictamente prohibido publicar contenido pornográfico, violento, de odio, discriminatorio, que involucre menores de edad de forma inapropiada, que incite al terrorismo o que promueva actividades ilegales. <strong>InnkCloud &amp; Co.</strong> eliminará dicho contenido de inmediato y podrá reportarlo a las autoridades competentes sin previo aviso al usuario infractor.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">09</div>
+      <div class="term-body">
+        <div class="term-title">Modificaciones al Servicio <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text"><strong>InnkCloud &amp; Co.</strong> se reserva el derecho de modificar, suspender o discontinuar cualquier aspecto de la plataforma en cualquier momento y sin previo aviso, incluyendo características, funcionalidades o el servicio en su totalidad. No seremos responsables ante ti ni ante terceros por dichas modificaciones, suspensiones o discontinuaciones.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">10</div>
+      <div class="term-body">
+        <div class="term-title">Suspensión y Cancelación de Cuentas <span class="term-tag tag--conduct">Conducta</span></div>
+        <p class="term-text"><strong>InnkCloud &amp; Co.</strong> puede suspender o cancelar tu cuenta de forma temporal o permanente sin previo aviso si se determina que has violado estos términos, si tu comportamiento es perjudicial para otros usuarios o para la plataforma, o si las autoridades lo requieren. No tendrás derecho a reclamación alguna por la cancelación de tu cuenta.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">11</div>
+      <div class="term-body">
+        <div class="term-title">Interacciones entre Usuarios <span class="term-tag tag--conduct">Conducta</span></div>
+        <p class="term-text">Las interacciones entre usuarios dentro de InnkCloud son responsabilidad exclusiva de las partes involucradas. <strong>InnkCloud &amp; Co.</strong> no interviene ni media en conflictos entre usuarios, y no asume responsabilidad alguna por daños derivados de dichas interacciones, ya sean mensajes directos, comentarios, publicaciones o cualquier otra forma de comunicación dentro de la plataforma.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">12</div>
+      <div class="term-body">
+        <div class="term-title">Disponibilidad del Servicio <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">InnkCloud se ofrece "tal como está" y "según disponibilidad". <strong>InnkCloud &amp; Co.</strong> no garantiza que el servicio sea ininterrumpido, libre de errores o esté disponible en todo momento. No seremos responsables por pérdidas o daños derivados de interrupciones del servicio, mantenimiento programado o no programado, fallos técnicos o causas de fuerza mayor.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">13</div>
+      <div class="term-body">
+        <div class="term-title">Licencia de Contenido <span class="term-tag tag--privacy">Privacidad</span></div>
+        <p class="term-text">Al publicar contenido en InnkCloud, otorgas a <strong>InnkCloud &amp; Co.</strong> una licencia mundial, no exclusiva, libre de regalías para usar, reproducir, modificar y mostrar dicho contenido con el único propósito de operar y mejorar la plataforma. Esta licencia termina cuando elimines el contenido o tu cuenta, salvo que el contenido haya sido compartido con otros usuarios.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">14</div>
+      <div class="term-body">
+        <div class="term-title">Reportes de Abuso y Moderación <span class="term-tag tag--conduct">Conducta</span></div>
+        <p class="term-text">El equipo de moderación de InnkCloud actuará sobre reportes de abuso según su criterio. Las decisiones de moderación son definitivas. <strong>InnkCloud &amp; Co.</strong> no garantiza que todo el contenido inapropiado sea detectado o eliminado, y no asume responsabilidad por daños derivados de la exposición a contenido reportado mientras el proceso de revisión está en curso.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">15</div>
+      <div class="term-body">
+        <div class="term-title">Links y Contenido de Terceros <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">InnkCloud puede contener enlaces a sitios web o servicios de terceros. <strong>InnkCloud &amp; Co.</strong> no controla ni respalda dichos sitios y no asume responsabilidad alguna por su contenido, políticas de privacidad o prácticas. El acceso a sitios de terceros es bajo tu propio riesgo y te recomendamos revisar sus términos y condiciones de forma independiente.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">16</div>
+      <div class="term-body">
+        <div class="term-title">Actualizaciones de Términos <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text"><strong>InnkCloud &amp; Co.</strong> se reserva el derecho de actualizar estos Términos y Condiciones en cualquier momento. Los cambios entrarán en vigor inmediatamente después de su publicación en la plataforma. Es tu responsabilidad revisar periódicamente estos términos. El uso continuado de InnkCloud después de cualquier modificación constituye la aceptación de los nuevos términos.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">17</div>
+      <div class="term-body">
+        <div class="term-title">Indemnización <span class="term-tag tag--important">Importante</span></div>
+        <p class="term-text">Aceptas indemnizar, defender y mantener indemne a <strong>InnkCloud &amp; Co.</strong>, sus directivos, empleados, socios, agentes y representantes frente a cualquier reclamación, responsabilidad, daño, pérdida o gasto, incluidos honorarios legales razonables, derivados de tu uso de la plataforma, tu incumplimiento de estos términos o cualquier violación de derechos de terceros que sea atribuible a tu conducta.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">18</div>
+      <div class="term-body">
+        <div class="term-title">Resolución de Disputas <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">Cualquier disputa derivada del uso de InnkCloud se resolverá en primera instancia mediante negociación directa con <strong>InnkCloud &amp; Co.</strong> Si no se alcanza un acuerdo, las partes acuerdan someterse al arbitraje vinculante conforme a las normas aplicables. Renuncias expresamente a participar en demandas colectivas contra InnkCloud &amp; Co. o sus representantes.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">19</div>
+      <div class="term-body">
+        <div class="term-title">Ley Aplicable <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">Estos Términos y Condiciones se rigen e interpretan conforme a las leyes vigentes en el territorio de operación de <strong>InnkCloud &amp; Co.</strong> Al usar la plataforma, aceptas someterte a la jurisdicción exclusiva de los tribunales competentes para resolver cualquier controversia que no pueda resolverse mediante los mecanismos alternativos establecidos en estos términos.</p>
+      </div>
+    </div>
+
+    <div class="term">
+      <div class="term-num">20</div>
+      <div class="term-body">
+        <div class="term-title">Disposiciones Finales <span class="term-tag tag--legal">Legal</span></div>
+        <p class="term-text">Si alguna disposición de estos términos es declarada inválida o inaplicable, las demás disposiciones permanecerán en plena vigencia. La omisión de <strong>InnkCloud &amp; Co.</strong> en hacer cumplir cualquier derecho o disposición de estos términos no constituirá una renuncia a dicho derecho. Estos términos, junto con la Política de Privacidad, constituyen el acuerdo completo entre el usuario e <strong>InnkCloud &amp; Co.</strong> en relación con el uso de la plataforma.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-left">© 2025 <span>InnkCloud &amp; Co.</span> — Todos los derechos reservados</div>
+    <div class="footer-right">Última actualización: Enero 2025</div>
+  </footer>
+
+</div>
+</body>
+</html>
+
